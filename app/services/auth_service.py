@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
-from models.user import User
-from core.security import hash_password, verify_password
-from core.exceptions import UserNotFound, InvalidCredentials
+from app.models.user import User
+from app.core.security import hash_password, verify_password
+from app.core.exceptions import UserNotFound, InvalidCredentials
 
 def register_user(db: Session, email: str, password: str):
     user = User(email=email, password=hash_password(password))

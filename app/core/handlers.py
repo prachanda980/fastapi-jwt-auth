@@ -1,6 +1,6 @@
 from fastapi.responses import JSONResponse
 from fastapi import Request
-from core.exceptions import AppException
+from app.core.exceptions import AppException
 import logging
 
 logger = logging.getLogger(__name__)
