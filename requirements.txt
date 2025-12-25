@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+
+# Auth & Security
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Validation
+pydantic
+email-validator
+
+# Logging & utils
+python-dotenv
