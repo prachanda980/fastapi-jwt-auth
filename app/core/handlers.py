@@ -1,5 +1,5 @@
-from fastapi.responses import JSONResponse
-from fastapi import Request
+from fastapi.responses import JSONResponse # type: ignore
+from fastapi import Request # type: ignore
 from app.core.exceptions import AppException
 import logging
 

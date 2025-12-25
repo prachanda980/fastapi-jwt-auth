@@ -12,7 +12,7 @@ from app.models.user import User
 # Setup logging
 logger = setup_logging()
 
-# Create all tables (DEV ONLY)
+# Create all tables if they don't exist
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Reusable Auth Service")
 
@@ -21,7 +21,7 @@ app.add_middleware(LoggingMiddleware)
 # Get uvicorn loggers
 for name in ("uvicorn", "uvicorn.error", "uvicorn.access"):
     uv_logger = logging.getLogger(name)
-    uv_logger.handlers = logger.handlers  # attach the same handlers
+    uv_logger.handlers = logger.handlers 
     uv_logger.setLevel(logging.INFO)
 
 # Add exception handlers
