@@ -1,6 +1,6 @@
 # FastAPI Backend
 
-Production-ready FastAPI backend with:
+FastAPI backend with:
 - Modular architecture
 - JWT authentication 
 - Centralized logging
