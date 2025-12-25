@@ -1,10 +1,10 @@
 from fastapi.security import OAuth2PasswordBearer
 from fastapi import Depends
 from jose import jwt, JWTError
-from db.session import get_db
-from core.config import SECRET_KEY, ALGORITHM
-from core.exceptions import TokenInvalid, UserNotFound
-from models.user import User
+from app.db.session import get_db
+from app.core.config import SECRET_KEY, ALGORITHM
+from app.core.exceptions import TokenInvalid, UserNotFound
+from app.models.user import User
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
