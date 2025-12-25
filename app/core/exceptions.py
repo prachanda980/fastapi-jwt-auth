@@ -14,6 +14,9 @@ class InvalidCredentials(AppException):
     def __init__(self):
         super().__init__("INVALID_CREDENTIALS", "Invalid email or password", 401)
 
+class UserAlreadyExistsException(AppException):
+    def __init__(self, email: str):
+        super().__init__("USER_ALREADY_EXISTS", f"User with email {email} already exists", 400)
 
 class TokenInvalid(AppException):
     def __init__(self):

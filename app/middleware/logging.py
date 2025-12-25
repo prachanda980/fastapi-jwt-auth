@@ -1,15 +1,23 @@
-import time
-import logging
+
 from fastapi import Request
+from starlette.middleware.base import BaseHTTPMiddleware
+from app.core.exceptions import UserAlreadyExistsException
+import logging
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")  # uses your setup
 
-async def request_logger(request: Request, call_next):
-    start = time.time()
-    response = await call_next(request)
-    duration = round(time.time() - start, 3)
-
-    logger.info(
-        f"{request.method} {request.url.path} {response.status_code} {duration}s"
-    )
-    return response
+class LoggingMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        try:
+            response = await call_next(request)
+        except UserAlreadyExistsException as e:
+            # Only log the relevant info
+            logger.warning(f"User registration failed: {e.detail}")
+            raise
+        except Exception as e:
+            # Log full stack trace for unexpected errors
+            logger.exception(f"Unexpected error: {str(e)}")
+            raise
+        else:
+            logger.info(f"{request.method} {request.url} - {response.status_code}")
+        return response
